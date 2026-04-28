@@ -1,0 +1,51 @@
+{
+    "sidebar": {
+    "shipment": "货运管理",
+    "report": "报表",
+    "userManagement": "用户管理"
+  },
+  "shipment": {
+    "title": "货运管理",
+
+    "mawb": "主运单号",
+    "hawb": "分运单号",
+
+    "ataDate": "实际到达日期",
+    "etaDate": "预计到达日期",
+    "actualReceived": "实际接收日期",
+    "ediReadyDate": "EDI准备日期",
+
+    "csrName": "客服名称",
+    "ediStatus": "EDI状态",
+    "vipAccount": "VIP账户",
+    "carrierCode": "承运人代码",
+
+    "flightNumber": "航班号",
+    "consigneeName": "收货人名称",
+    "shipperName": "发货人名称",
+
+    "from": "开始",
+    "to": "结束",
+    "pleaseType": "请输入",
+
+    "search": "查询",
+    "reset": "重置",
+
+    "importMawb": "导入MAWB文件",
+    "importHawb": "导入HAWB文件",
+
+    "table": {
+      "hawb": "分运单号",
+      "ataDate": "实际到达日期",
+      "ediHawbPiece": "EDI件数",
+      "ediHawbWeight": "EDI重量",
+      "shipper": "发货人",
+      "consignee": "收货人",
+      "csr": "客服",
+      "ediStatus": "EDI状态",
+      "noticeDate": "通知日期",
+      "delete": "删除",
+      "noData": "未找到结果！请修改查询条件后重试。"
+    }
+  }
+}

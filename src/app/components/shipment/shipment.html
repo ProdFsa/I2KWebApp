@@ -1,0 +1,169 @@
+<div class="page">
+  <div class="header">
+    <h2>Shipment Management</h2>
+    <!-- <div class="actions">
+      <button class="btn-yellow">Import MAWB File</button>
+      <button class="btn-yellow">Import HAWB File</button>
+    </div> -->
+    <div class="actions">
+      <!-- Hidden File Inputs -->
+      <input type="file" #mawbFile hidden (change)="onFileSelected($event, 'MAWB')" />
+      <input type="file" #hawbFile hidden (change)="onFileSelected($event, 'HAWB')" />
+
+      <!-- Buttons -->
+      <button class="btn-yellow" (click)="mawbFile.click()">Import MAWB File</button>
+      <button class="btn-yellow" (click)="hawbFile.click()">Import HAWB File</button>
+    </div>
+  </div>
+
+  <form [formGroup]="form" class="form-grid">
+    <!-- ================= ROW 1 ================= -->
+    <div class="form-group">
+      <label>MAWB</label>
+      <input formControlName="mawb" placeholder="Please Type" />
+    </div>
+
+    <div class="form-group">
+      <label>HAWB</label>
+      <input formControlName="hawb" placeholder="Please Type" />
+    </div>
+
+    <div class="form-group">
+      <label>ATA Date</label>
+      <div class="date-range">
+        <input type="date" formControlName="ataFrom" />
+        <input type="date" formControlName="ataTo" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>ETA Date</label>
+      <div class="date-range">
+        <input type="date" formControlName="etaFrom" />
+        <input type="date" formControlName="etaTo" />
+      </div>
+    </div>
+
+    <!-- ================= ROW 2 ================= -->
+    <div class="form-group">
+      <label>Actual Received</label>
+      <div class="date-range">
+        <input type="date" formControlName="actualFrom" />
+        <input type="date" formControlName="actualTo" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>CSR Name</label>
+      <select formControlName="csrName">
+        <option value="">Please Type</option>
+        @for (c of csrList; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>EDI Status</label>
+      <select formControlName="ediStatus">
+        <option value="">EDI Status</option>
+        @for (e of ediStatusList; track e) {
+          <option [value]="e">{{ e }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>EDI Ready Date</label>
+      <div class="date-range">
+        <input type="date" formControlName="ediReadyFrom" />
+        <input type="date" formControlName="ediReadyTo" />
+      </div>
+    </div>
+
+    <!-- ================= ROW 3 ================= -->
+    <div class="form-group">
+      <label>VIP Account</label>
+      <select formControlName="vipAccount">
+        <option value="">Please Type</option>
+        @for (v of vipAccounts; track v) {
+          <option [value]="v">{{ v }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Carrier Code</label>
+      <select formControlName="carrierCode">
+        <option value="">Please Type</option>
+        @for (c of carrierList; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Flight Number</label>
+      <input formControlName="flightNumber" placeholder="Please Type" />
+    </div>
+
+    <div class="form-group">
+      <label>Consignee Name</label>
+      <input formControlName="consigneeName" placeholder="Please Type" />
+    </div>
+
+    <!-- LAST FIELD (goes below but aligned left like original) -->
+    <div class="form-group">
+      <label>Shipper Name</label>
+      <input formControlName="shipperName" placeholder="Please Type" />
+    </div>
+    <div class="buttons">
+      <button class="btn-blue" (click)="search()">Search</button>
+      <button class="btn-gray" (click)="reset()">Reset</button>
+    </div>
+  </form>
+
+  <!-- TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>HAWB</th>
+        <th>ATA Date</th>
+        <th>EDI Hawb Piece</th>
+        <th>EDI Hawb G.W.</th>
+        <th>Shipper</th>
+        <th>Consignee</th>
+        <th>CSR</th>
+        <th>EDI Status</th>
+        <th>Notice Date</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (d of data; track d.id) {
+        <tr>
+          <td>{{ d.hawb }}</td>
+          <td>{{ d.ataDate }}</td>
+          <td>{{ d.ediHawbPiece }}</td>
+          <td>{{ d.ediHawbWeight }}</td>
+          <td>{{ d.shipper }}</td>
+          <td>{{ d.consignee }}</td>
+          <td>{{ d.csr }}</td>
+          <td>{{ d.ediStatus }}</td>
+          <td>{{ d.noticeDate }}</td>
+          <!-- <td><button>X</button></td> -->
+          <!-- ✅ DELETE BUTTON FIX -->
+          <td>
+            <button (click)="deleteRow(d.id)">X</button>
+          </td>
+        </tr>
+      }
+      @if (data.length === 0) {
+        <tr>
+          <td colspan="10">No results found! Please revise your search phrase and try again.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

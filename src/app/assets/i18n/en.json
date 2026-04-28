@@ -1,0 +1,53 @@
+{
+  
+  "sidebar": {
+    "shipment": "Shipment Management",
+    "report": "Report",
+    "userManagement": "User Management"
+  },
+
+  "shipment": {
+    "title": "Shipment Management",
+
+    "mawb": "MAWB",
+    "hawb": "HAWB",
+
+    "ataDate": "ATA Date",
+    "etaDate": "ETA Date",
+    "actualReceived": "Actual Received",
+    "ediReadyDate": "EDI Ready Date",
+
+    "csrName": "CSR Name",
+    "ediStatus": "EDI Status",
+    "vipAccount": "VIP Account",
+    "carrierCode": "Carrier Code",
+
+    "flightNumber": "Flight Number",
+    "consigneeName": "Consignee Name",
+    "shipperName": "Shipper Name",
+
+    "from": "From",
+    "to": "To",
+    "pleaseType": "Please Type",
+
+    "search": "Search",
+    "reset": "Reset",
+
+    "importMawb": "Import MAWB File",
+    "importHawb": "Import HAWB File",
+
+    "table": {
+      "hawb": "HAWB",
+      "ataDate": "ATA Date",
+      "ediHawbPiece": "EDI Hawb Piece",
+      "ediHawbWeight": "EDI Hawb G.W.",
+      "shipper": "Shipper",
+      "consignee": "Consignee",
+      "csr": "CSR",
+      "ediStatus": "EDI Status",
+      "noticeDate": "Notice Date",
+      "delete": "Delete",
+      "noData": "No results found! Please revise your search phrase and try again."
+    }
+  }
+}
